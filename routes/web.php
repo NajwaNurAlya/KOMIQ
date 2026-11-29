@@ -6,12 +6,14 @@ use App\Http\Controllers\Admin\ComicModerationController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GenreController as AdminGenreController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WithdrawalController as AdminWithdrawalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CoinController;
 use App\Http\Controllers\ComicController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\Creator\ChapterController as CreatorChapterController;
 use App\Http\Controllers\Creator\ComicController as CreatorComicController;
+use App\Http\Controllers\Creator\EarningController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicChapterController;
@@ -94,6 +96,9 @@ Route::prefix('comics/{comic}')->group(function () {
         ->group(function () {
             Route::resource('comics', CreatorComicController::class)
                 ->except(['show']);
+
+            Route::get('pendapatan', [EarningController::class, 'index'])->name('earnings.index');
+            Route::post('pendapatan', [EarningController::class, 'withdraw'])->name('earnings.withdraw');
             });
 
     Route::prefix('creator/comics/{comic}')
@@ -143,6 +148,11 @@ Route::prefix('comics/{comic}')->group(function () {
             Route::patch('/{user}', [AdminUserController::class, 'update'])->name('update');
         });
         Route::resource('genres', AdminGenreController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::prefix('withdrawals')->name('withdrawals.')->group(function () {
+            Route::get('/', [AdminWithdrawalController::class, 'index'])->name('index');
+            Route::patch('/{withdrawal}/approve', [AdminWithdrawalController::class, 'approve'])->name('approve');
+            Route::patch('/{withdrawal}/reject', [AdminWithdrawalController::class, 'reject'])->name('reject');
+        });
     });
 
 Route::fallback(fn () => abort(404));

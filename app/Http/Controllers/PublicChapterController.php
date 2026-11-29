@@ -76,7 +76,7 @@ class PublicChapterController extends Controller
         $hasil = DB::transaction(function () use ($request, $comic, $chapter) {
             $user = User::whereKey($request->user()->id)->lockForUpdate()->first();
 
-            if ($user->chapterAccesses()->where('chapter_id', $chapter->id)->exists()) {
+            if ($comic->user_id === $user->id || $user->chapterAccesses()->where('chapter_id', $chapter->id)->exists()) {
                 return 'sudah';
             }
 
@@ -85,6 +85,7 @@ class PublicChapterController extends Controller
             }
 
             $user->decrement('coin_balance', $chapter->coin_price);
+            User::whereKey($comic->user_id)->increment('earning_balance', $chapter->coin_price);
 
             $trx = $user->coinTransactions()->create([
                 'type' => 'purchase',

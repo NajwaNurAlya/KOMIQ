@@ -12,6 +12,9 @@
         </p>
     </div>
     <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+        <a href="{{ route('creator.earnings.index') }}" class="btn btn-secondary">
+            <x-icon name="wallet" /> Pendapatan · {{ number_format(auth()->user()->earning_balance, 0, ',', '.') }} Koin
+        </a>
         <a href="{{ route('creator.comics.create') }}" class="btn btn-primary">
             <x-icon name="plus" /> Buat Komik Baru
         </a>

@@ -30,6 +30,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'coin_balance' => 'integer',
+            'earning_balance' => 'integer',
             'is_active' => 'boolean',
         ];
     }
@@ -88,5 +89,10 @@ class User extends Authenticatable
     public function chapterAccesses(): HasMany
     {
         return $this->hasMany(\App\Models\ChapterAccess::class, 'user_id');
+    }
+
+    public function withdrawals(): HasMany
+    {
+        return $this->hasMany(Withdrawal::class, 'user_id');
     }
 }
