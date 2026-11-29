@@ -9,12 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('comment_reports', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('comment_id')->constrained('comments')->cascadeOnDelete();
-            $table->foreignId('reporter_id')->constrained('users')->cascadeOnDelete();
+            $table->increments('id');
+            $table->unsignedInteger('comment_id');
+            $table->foreign('comment_id')->references('id')->on('comments')->cascadeOnDelete();
+            $table->unsignedInteger('reporter_id');
+            $table->foreign('reporter_id')->references('id')->on('users')->cascadeOnDelete();
             $table->string('reason', 100)->default('Komentar bermasalah');
             $table->enum('status', ['pending', 'resolved'])->default('pending');
-            $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('reviewed_by')->nullable();
+            $table->foreign('reviewed_by')->references('id')->on('users')->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable();
             $table->timestamps();
             $table->unique(['comment_id', 'reporter_id']);

@@ -144,3 +144,5 @@ Route::prefix('comics/{comic}')->group(function () {
         });
         Route::resource('genres', AdminGenreController::class)->only(['index', 'store', 'update', 'destroy']);
     });
+
+Route::fallback(fn () => abort(404));

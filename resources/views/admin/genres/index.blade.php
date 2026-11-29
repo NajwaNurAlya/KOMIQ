@@ -14,7 +14,7 @@
 @endsection
 
 @section('content')
-<a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-sm" style="margin-bottom:1.5rem;">← Kembali ke Dashboard Admin</a>
+<a href="{{ route('admin.dashboard') }}" class="admin-back-link">← Kembali ke Dashboard Admin</a>
 
 <div class="admin-page-header">
     <div>

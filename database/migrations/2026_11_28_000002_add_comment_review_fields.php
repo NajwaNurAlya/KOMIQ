@@ -11,7 +11,8 @@ return new class extends Migration
     {
         Schema::table('comments', function (Blueprint $table) {
             $table->boolean('is_reviewed')->default(false)->after('is_hidden');
-            $table->foreignId('reviewed_by')->nullable()->after('is_reviewed')->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('reviewed_by')->nullable()->after('is_reviewed');
+            $table->foreign('reviewed_by')->references('id')->on('users')->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable()->after('reviewed_by');
         });
 
@@ -22,8 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('comments', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('reviewed_by');
-            $table->dropColumn(['is_reviewed', 'reviewed_at']);
+            $table->dropForeign(['reviewed_by']);
+            $table->dropColumn(['reviewed_by', 'is_reviewed', 'reviewed_at']);
         });
     }
 };

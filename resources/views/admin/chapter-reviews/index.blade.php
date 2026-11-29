@@ -3,7 +3,7 @@
 @section('title', 'Moderasi Chapter - Panel Admin KOMIQ')
 
 @section('content')
-<a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1.5rem;">← Kembali ke Dashboard Admin</a>
+<a href="{{ route('admin.dashboard') }}" class="admin-back-link">← Kembali ke Dashboard Admin</a>
 
 <div style="margin-bottom: 2rem;">
     <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem;">Panel Administrasi</div>

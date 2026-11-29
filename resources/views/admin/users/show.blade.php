@@ -5,7 +5,7 @@
 @section('content')
 <div class="admin-page-header">
     <div>
-        <a href="{{ route('admin.users.index') }}" class="btn btn-secondary btn-sm" style="margin-bottom:1rem;">← Kembali ke Pengelolaan Akun</a>
+        <a href="{{ route('admin.users.index') }}" class="admin-back-link">← Kembali ke Pengelolaan Akun</a>
         <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;"><img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" style="width:76px;height:76px;border-radius:9999px;border:2px solid var(--accent-primary);"><div><div style="font-size:.8rem;color:var(--text-muted);text-transform:uppercase;">Detail Akun</div><h1 style="font-size:2rem;margin-top:.15rem;">{{ $user->name }}</h1><p style="color:var(--text-secondary);margin-top:.15rem;">{{ $user->email }}</p></div></div>
     </div>
     <div style="display:flex;gap:.5rem;align-items:center;"><span class="badge badge-draft">{{ $user->role }}</span><span class="badge {{ $user->is_active ? 'badge-approved' : 'badge-rejected' }}">{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</span></div>

@@ -3,7 +3,7 @@
 @section('title', 'Periksa Chapter: ' . $chapter->title . ' - Moderasi Admin')
 
 @section('content')
-<a href="{{ route('admin.chapter-reviews.index') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1.5rem;">← Kembali ke Antrean Moderasi</a>
+<a href="{{ route('admin.chapter-reviews.index') }}" class="admin-back-link">← Kembali ke Antrean Moderasi</a>
 
 <div style="margin-bottom: 1.5rem;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 0.5rem; flex-wrap: wrap; gap: 1rem;">

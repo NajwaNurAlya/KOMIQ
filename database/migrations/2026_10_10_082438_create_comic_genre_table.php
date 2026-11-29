@@ -9,8 +9,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('comic_genre', function (Blueprint $table) {
-            $table->foreignId('comic_id')->constrained('comics')->cascadeOnDelete();
-            $table->foreignId('genre_id')->constrained('genres')->cascadeOnDelete();
+            $table->unsignedInteger('comic_id');
+            $table->foreign('comic_id')->references('id')->on('comics')->cascadeOnDelete();
+            $table->unsignedInteger('genre_id');
+            $table->foreign('genre_id')->references('id')->on('genres')->cascadeOnDelete();
             $table->primary(['comic_id', 'genre_id']);
         });
     }

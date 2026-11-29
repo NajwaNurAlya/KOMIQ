@@ -3,7 +3,7 @@
 @section('title', 'Detail Komik - Admin')
 
 @section('content')
-<a href="{{ route('admin.comics.index') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1.5rem;">← Kembali ke Manajemen Komik</a>
+<a href="{{ route('admin.comics.index') }}" class="admin-back-link">← Kembali ke Manajemen Komik</a>
 
 <div class="admin-page-header">
     <div>

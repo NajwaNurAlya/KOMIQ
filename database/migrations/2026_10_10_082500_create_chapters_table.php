@@ -9,8 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('chapters', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('comic_id')->constrained('comics')->cascadeOnDelete();
+            $table->increments('id');
+            $table->unsignedInteger('comic_id');
+            $table->foreign('comic_id')->references('id')->on('comics')->cascadeOnDelete();
             $table->integer('chapter_number');
             $table->string('title');
             $table->jsonb('pages');
@@ -18,7 +19,8 @@ return new class extends Migration
             $table->integer('coin_price')->default(0);
             $table->enum('status', ['draft', 'pending', 'approved', 'rejected'])->default('draft');
             $table->text('review_note')->nullable();
-            $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('reviewed_by')->nullable();
+            $table->foreign('reviewed_by')->references('id')->on('users')->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable();
             $table->timestamp('published_at')->nullable();
             $table->timestamps();

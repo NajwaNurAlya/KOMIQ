@@ -3,7 +3,7 @@
 @section('title', 'Pengawasan Akun - Admin')
 
 @section('content')
-<a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1.5rem;">← Kembali ke Dashboard Admin</a>
+<a href="{{ route('admin.dashboard') }}" class="admin-back-link">← Kembali ke Dashboard Admin</a>
 
 <div class="admin-page-header">
     <div><div style="font-size:.875rem; color:var(--text-muted); margin-bottom:.25rem;">Panel Administrasi</div><h1 style="font-size:2rem;">Pengelolaan Akun</h1><p style="color:var(--text-secondary); margin-top:.25rem;">Kelola role dan status akun pengguna secara aman.</p></div>

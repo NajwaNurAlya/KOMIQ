@@ -3,7 +3,7 @@
 @section('title', 'Moderasi Komentar - Admin')
 
 @section('content')
-<a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-sm" style="margin-bottom:1.5rem;">← Kembali ke Dashboard Admin</a>
+<a href="{{ route('admin.dashboard') }}" class="admin-back-link">← Kembali ke Dashboard Admin</a>
 <div class="admin-page-header"><div><div style="font-size:.875rem;color:var(--text-muted);margin-bottom:.25rem;">Panel Administrasi</div><h1 style="font-size:2rem;">Moderasi Komentar</h1><p style="color:var(--text-secondary);margin-top:.25rem;">Tinjau hanya komentar yang dilaporkan Pembaca, lalu pertahankan atau sembunyikan tanpa menghapus data.</p></div></div>
 
 <div style="display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;">@foreach(['pending'=>'Perlu Ditinjau', 'visible'=>'Sudah Ditinjau', 'hidden'=>'Disembunyikan', 'all'=>'Semua'] as $key=>$label)<a class="btn btn-sm {{ $status === $key ? 'btn-primary' : 'btn-secondary' }}" href="{{ route('admin.comments.index', ['status'=>$key]) }}">{{ $label }} ({{ $counts[$key] }})</a>@endforeach</div>
