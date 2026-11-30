@@ -69,7 +69,7 @@ class ChapterController extends Controller
             $pageIndex = 1;
 
             foreach ($uploadedFiles as $file) {
-                $extension = $file->getClientOriginalExtension() ?: 'jpg';
+                $extension = $file->extension() ?: 'jpg';
                 $fileName = sprintf('page_%03d_%s.%s', $pageIndex, uniqid(), $extension);
                 $directory = "comics/{$comic->id}/chapters/{$chapterNumber}";
 
@@ -135,7 +135,7 @@ class ChapterController extends Controller
                 ->sortBy(fn ($file) => $file->getClientOriginalName(), SORT_NATURAL | SORT_FLAG_CASE);
 
             foreach ($uploadedFiles as $file) {
-                $extension = $file->getClientOriginalExtension() ?: 'jpg';
+                $extension = $file->extension() ?: 'jpg';
                 $fileName = sprintf('page_%03d_%s.%s', $startIndex, uniqid(), $extension);
                 $directory = "comics/{$comic->id}/chapters/{$chapterNumber}";
 
