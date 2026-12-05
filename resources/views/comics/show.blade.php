@@ -4,7 +4,6 @@
 
 @section('content')
 @php
-    $hari = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'];
     $pertama = $comic->chapters->first();
     $terbaru = $comic->chapters->last();
     $cover = $comic->cover_image ? asset('storage/' . $comic->cover_image) : null;
@@ -90,19 +89,7 @@
 
         <section class="{{ $kotak }}">
             <h2 class="{{ $judulKotak }}">Deskripsi</h2>
-            <div class="space-y-4 px-5 py-4 text-sm">
-                <p class="whitespace-pre-line leading-relaxed text-zinc-300">{{ $comic->synopsis ?: 'Belum ada deskripsi.' }}</p>
-                <p class="flex items-center gap-2 font-semibold">
-                    <x-icon name="calendar" />
-                    @if($comic->status === 'completed')
-                        Tamat
-                    @elseif($terbaru?->published_at)
-                        Tiap {{ $hari[$terbaru->published_at->dayOfWeekIso] }}
-                    @else
-                        Belum terbit
-                    @endif
-                </p>
-            </div>
+            <p class="whitespace-pre-line px-5 py-4 text-sm leading-relaxed text-zinc-300">{{ $comic->synopsis ?: 'Belum ada deskripsi.' }}</p>
         </section>
 
         @if($rekomendasi->isNotEmpty())
