@@ -3,15 +3,15 @@
 @section('title', 'Komik Saya - Kreator Hub')
 
 @section('content')
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+<div class="flex justify-between items-start mb-8 flex-wrap gap-4">
     <div>
-        <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem;">Kreator Hub</div>
-        <h1 style="font-size: 2rem;">Komik Saya</h1>
-        <p style="color: var(--text-secondary); margin-top: 0.25rem;">
+        <div class="text-[0.875rem] text-[var(--text-muted)] mb-1">Kreator Hub</div>
+        <h1 class="text-[2rem]">Komik Saya</h1>
+        <p class="text-[var(--text-secondary)] mt-1">
             Kelola seluruh karya komik serial Anda, pantau jumlah chapter, dan perbarui identitas komik.
         </p>
     </div>
-    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+    <div class="flex gap-3 items-center flex-wrap">
         <a href="{{ route('creator.earnings.index') }}" class="btn btn-secondary">
             <x-icon name="wallet" /> Pendapatan · {{ number_format(auth()->user()->earning_balance, 0, ',', '.') }} Koin
         </a>
@@ -22,15 +22,15 @@
 </div>
 
 {{-- Filter & Pencarian --}}
-<div class="card" style="padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
-    <form action="{{ route('creator.comics.index') }}" method="GET" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 200px; position: relative;">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul komik atau sinopsis..." class="form-control" style="padding-left: 2.25rem;">
-            <span style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
+<div class="card py-4 px-5 mb-6">
+    <form action="{{ route('creator.comics.index') }}" method="GET" class="flex gap-4 items-center flex-wrap">
+        <div class="flex-1 min-w-[200px] relative">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul komik atau sinopsis..." class="form-control pl-9">
+            <span class="absolute left-[0.85rem] top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
                 <x-icon name="search" />
             </span>
         </div>
-        <div style="min-width: 150px;">
+        <div class="min-w-[150px]">
             <select name="status" class="form-control" onchange="this.form.submit()">
                 <option value="">Semua Status</option>
                 <option value="ongoing" {{ request('status') === 'ongoing' ? 'selected' : '' }}>Berjalan (Ongoing)</option>
@@ -49,18 +49,18 @@
 </div>
 
 @if($comics->isEmpty())
-    <div class="card" style="text-align: center; padding: 4rem 1.5rem;">
-        <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;">
+    <div class="card text-center py-16 px-6">
+        <div class="text-[3rem] text-[var(--text-muted)] mb-4">
             <x-icon name="book-open" size="3rem" />
         </div>
-        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #fff;">
+        <h3 class="text-[1.25rem] mb-2 text-white">
             @if(request()->hasAny(['search', 'status']))
                 Tidak ada komik yang cocok dengan kriteria pencarian
             @else
                 Belum Ada Komik yang Dibuat
             @endif
         </h3>
-        <p style="color: var(--text-muted); max-width: 450px; margin: 0 auto 1.5rem auto; font-size: 0.9rem;">
+        <p class="text-[var(--text-muted)] max-w-[450px] mt-0 mx-auto mb-6 text-[0.9rem]">
             @if(request()->hasAny(['search', 'status']))
                 Coba gunakan kata kunci pencarian lain atau hilangkan filter status komik.
             @else
@@ -81,32 +81,30 @@
     </div>
 @else
     {{-- Grid Kartu Komik --}}
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 mb-8">
         @foreach($comics as $comic)
-            <div class="card" style="margin-bottom: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; transition: transform 0.2s, border-color 0.2s; position: relative;"
-                 onmouseover="this.style.borderColor='#52525b'"
-                 onmouseout="this.style.borderColor='var(--border-color)'">
-                
+            <div class="card mb-0 p-0 flex flex-col overflow-hidden rounded-[14px] transition-[transform,border-color] duration-200 relative hover:border-zinc-600">
+
                 {{-- Bagian Cover Sampul --}}
-                <div style="position: relative; width: 100%; aspect-ratio: 16/10; background-color: var(--bg-secondary); overflow: hidden;">
+                <div class="relative w-full aspect-[16/10] bg-[var(--bg-secondary)] overflow-hidden">
                     @if($comic->cover_image)
                         <img src="{{ asset('storage/' . $comic->cover_image) }}" alt="{{ $comic->title }}"
-                             style="width: 100%; height: 100%; object-fit: cover; display: block;" loading="lazy">
+                             class="w-full h-full object-cover block" loading="lazy">
                     @else
-                        <div style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); background: linear-gradient(135deg, #181920 0%, #27272a 100%);">
+                        <div class="w-full h-full flex flex-col items-center justify-center text-[var(--text-muted)] bg-[linear-gradient(135deg,#181920_0%,#27272a_100%)]">
                             <x-icon name="image" size="2.5rem" />
-                            <span style="font-size: 0.75rem; margin-top: 0.5rem; font-weight: 500;">Tanpa Sampul</span>
+                            <span class="text-[0.75rem] mt-2 font-medium">Tanpa Sampul</span>
                         </div>
                     @endif
 
                     {{-- Badge Status di pojok kanan atas sampul --}}
-                    <div style="position: absolute; top: 0.75rem; right: 0.75rem;">
+                    <div class="absolute top-3 right-3">
                         @if($comic->status === 'completed')
-                            <span class="badge badge-approved" style="box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+                            <span class="badge badge-approved shadow-[0_2px_6px_rgba(0,0,0,0.4)]">
                                 <x-icon name="circle-check" /> Tamat
                             </span>
                         @else
-                            <span class="badge badge-pending" style="box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+                            <span class="badge badge-pending shadow-[0_2px_6px_rgba(0,0,0,0.4)]">
                                 <x-icon name="hourglass" /> Berjalan
                             </span>
                         @endif
@@ -114,31 +112,31 @@
                 </div>
 
                 {{-- Konten Informasi Komik --}}
-                <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <div class="p-5 flex-1 flex flex-col">
                     {{-- Daftar Genre --}}
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.65rem;">
+                    <div class="flex flex-wrap gap-[0.35rem] mb-[0.65rem]">
                         @forelse($comic->genres as $genre)
-                            <span style="font-size: 0.7rem; padding: 0.15rem 0.5rem; background: rgba(220, 38, 38, 0.12); color: var(--accent-text); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 4px; font-weight: 600;">
+                            <span class="text-[0.7rem] py-[0.15rem] px-2 bg-[rgba(220,38,38,0.12)] text-[var(--accent-text)] border border-[rgba(220,38,38,0.3)] rounded font-semibold">
                                 {{ $genre->name }}
                             </span>
                         @empty
-                            <span style="font-size: 0.7rem; color: var(--text-muted);">Tanpa Genre</span>
+                            <span class="text-[0.7rem] text-[var(--text-muted)]">Tanpa Genre</span>
                         @endforelse
                     </div>
 
                     {{-- Judul Komik --}}
-                    <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;" title="{{ $comic->title }}">
+                    <h3 class="text-[1.15rem] font-bold text-white mb-[0.4rem] leading-[1.35] line-clamp-2" title="{{ $comic->title }}">
                         {{ $comic->title }}
                     </h3>
 
                     {{-- Sinopsis Komik --}}
-                    <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; flex: 1;">
+                    <p class="text-[0.825rem] text-[var(--text-secondary)] mb-4 leading-[1.5] line-clamp-2 flex-1">
                         {{ $comic->synopsis ?: 'Belum ada sinopsis untuk serial ini.' }}
                     </p>
 
                     {{-- Statistik Chapter --}}
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
-                        <span style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-primary); font-weight: 600;">
+                    <div class="flex justify-between items-center pt-3 border-t border-t-[var(--border-color)] text-[0.8rem] text-[var(--text-muted)] mb-4">
+                        <span class="inline-flex items-center gap-[0.4rem] text-[var(--text-primary)] font-semibold">
                             <x-icon name="book-open" /> {{ $comic->chapters_count ?? 0 }} Chapter
                         </span>
                         <span>
@@ -147,8 +145,8 @@
                     </div>
 
                     {{-- Tombol Aksi: Kelola Chapter, Edit, Hapus --}}
-                    <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: auto;">
-                        <a href="{{ route('creator.comics.chapters.index', $comic->id) }}" class="btn btn-primary btn-sm" style="flex: 1;" title="Buka manajemen chapter komik ini">
+                    <div class="flex gap-2 items-center mt-auto">
+                        <a href="{{ route('creator.comics.chapters.index', $comic->id) }}" class="btn btn-primary btn-sm flex-1" title="Buka manajemen chapter komik ini">
                             <x-icon name="list" /> Kelola Chapter
                         </a>
                         <a href="{{ route('creator.comics.edit', $comic->id) }}" class="btn btn-secondary btn-sm" title="Edit identitas & sampul komik">
@@ -156,7 +154,7 @@
                         </a>
                         <form action="{{ route('creator.comics.destroy', $comic->id) }}" method="POST"
                               onsubmit="return confirm('Apakah Anda yakin ingin menghapus komik \'{{ addslashes($comic->title) }}\'? Seluruh data chapter di dalamnya akan terhapus secara permanen.');"
-                              style="margin: 0;">
+                              class="m-0">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Hapus komik">
@@ -171,7 +169,7 @@
 
     {{-- Navigasi Paginasi --}}
     @if($comics->hasPages())
-        <div style="margin-top: 1.5rem; display: flex; justify-content: center;">
+        <div class="mt-6 flex justify-center">
             {{ $comics->links() }}
         </div>
     @endif

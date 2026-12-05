@@ -2,19 +2,6 @@
 
 @section('title', 'KOMIQ - Platform Membaca & Publikasi Komik Berbasis Web')
 
-@section('styles')
-<style>
-    .pill { padding: .4rem 1rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; white-space: nowrap;
-        background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-color); }
-    .pill:hover { color: var(--text-primary); }
-    .pill.aktif { background: #fff; color: #18181b; border-color: #fff; }
-    .carousel { scrollbar-width: none; }
-    .carousel::-webkit-scrollbar { display: none; }
-    .geser { position: absolute; top: 38%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 9999px;
-        display: grid; place-items: center; font-size: 1.25rem; background: #fff; color: #18181b; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
-</style>
-@endsection
-
 @section('content')
 @if($terbaru->isEmpty())
     <div class="card py-16 text-center text-zinc-400">Belum ada komik yang terbit.</div>
@@ -23,15 +10,15 @@
     <section>
         <h2 class="mb-4 text-lg">Update Terbaru</h2>
         <div class="relative" data-carousel>
-            <div class="carousel flex snap-x snap-mandatory gap-2 overflow-x-auto">
+            <div class="flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-baris>
                 @foreach($terbaru as $comic)
                     <div class="w-[calc((100%-1rem)/3)] shrink-0 snap-start md:w-[calc((100%-2rem)/5)]">
                         <x-comic-card :comic="$comic" :info="'Ch. ' . $comic->chapters->last()->chapter_number" />
                     </div>
                 @endforeach
             </div>
-            <button type="button" class="geser -left-4" data-geser="-1" aria-label="Sebelumnya"><x-icon name="chevron-left" /></button>
-            <button type="button" class="geser -right-4" data-geser="1" aria-label="Berikutnya"><x-icon name="chevron-right" /></button>
+            <button type="button" class="absolute -left-4 top-[38%] grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-[1.25rem] text-[#18181b] shadow-[0_4px_14px_rgba(0,0,0,0.45)]" data-geser="-1" aria-label="Sebelumnya"><x-icon name="chevron-left" /></button>
+            <button type="button" class="absolute -right-4 top-[38%] grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-[1.25rem] text-[#18181b] shadow-[0_4px_14px_rgba(0,0,0,0.45)]" data-geser="1" aria-label="Berikutnya"><x-icon name="chevron-right" /></button>
         </div>
     </section>
 
@@ -39,7 +26,7 @@
         <h2 class="mb-4 text-lg">Komik berdasarkan Genre</h2>
         <div class="mb-4 flex gap-2 overflow-x-auto pb-1">
             @foreach($genres as $genre)
-                <button type="button" class="pill {{ $loop->first ? 'aktif' : '' }}" data-tab="genre:{{ $genre->id }}">{{ $genre->name }}</button>
+                <button type="button" class="whitespace-nowrap rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-[0.4rem] text-[0.75rem] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] [&.aktif]:border-white [&.aktif]:bg-white [&.aktif]:text-[#18181b] {{ $loop->first ? 'aktif' : '' }}" data-tab="genre:{{ $genre->id }}">{{ $genre->name }}</button>
             @endforeach
         </div>
         @foreach($genres as $genre)
@@ -74,11 +61,11 @@
     }));
 
     document.querySelectorAll('[data-carousel]').forEach(wadah => {
-        const baris = wadah.querySelector('.carousel');
+        const baris = wadah.querySelector('[data-baris]');
         const [kiri, kanan] = wadah.querySelectorAll('[data-geser]');
         const cek = () => {
-            kiri.style.visibility = baris.scrollLeft > 0 ? 'visible' : 'hidden';
-            kanan.style.visibility = baris.scrollLeft + baris.clientWidth < baris.scrollWidth - 1 ? 'visible' : 'hidden';
+            kiri.classList.toggle('invisible', baris.scrollLeft <= 0);
+            kanan.classList.toggle('invisible', baris.scrollLeft + baris.clientWidth >= baris.scrollWidth - 1);
         };
         [kiri, kanan].forEach(t => t.addEventListener('click', () =>
             baris.scrollBy({ left: t.dataset.geser * baris.clientWidth, behavior: 'smooth' })));

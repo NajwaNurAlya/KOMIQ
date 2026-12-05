@@ -5,15 +5,15 @@
 @section('content')
 <a href="{{ route('admin.dashboard') }}" class="admin-back-link">← Kembali ke Dashboard Admin</a>
 
-<div style="margin-bottom: 2rem;">
-    <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem;">Panel Administrasi</div>
-    <h1 style="font-size: 2rem;"><x-icon name="shield" /> Moderasi & Review Chapter</h1>
-    <p style="color: var(--text-secondary); margin-top: 0.25rem;">
+<div class="mb-8">
+    <div class="text-[0.875rem] text-[var(--text-muted)] mb-1">Panel Administrasi</div>
+    <h1 class="text-[2rem]"><x-icon name="shield" /> Moderasi & Review Chapter</h1>
+    <p class="text-[var(--text-secondary)] mt-1">
         Tinjau chapter komik yang dikirimkan oleh para kreator. Setujui untuk dipublikasikan atau tolak dengan catatan perbaikan.
     </p>
 </div>
 
-<div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+<div class="flex gap-3 mb-6 flex-wrap">
     <a href="{{ route('admin.chapter-reviews.index', ['status' => 'pending']) }}" 
        class="btn {{ $statusFilter === 'pending' ? 'btn-primary' : 'btn-secondary' }} btn-sm">
         <x-icon name="hourglass" /> Menunggu Review ({{ $counts['pending'] }})
@@ -32,9 +32,9 @@
     </a>
 </div>
 
-<div class="card" style="padding: 0; overflow: hidden;">
+<div class="card p-0 overflow-hidden">
     @if($chapters->count() > 0)
-        <div style="overflow-x: auto;">
+        <div class="overflow-x-auto">
             <table class="table">
                 <thead>
                     <tr>
@@ -50,30 +50,30 @@
                     @foreach($chapters as $chapter)
                         <tr>
                             <td>
-                                <div style="font-weight: 700; color: #fff;">{{ $chapter->comic?->title ?? 'Komik #' . $chapter->comic_id }}</div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                <div class="font-bold text-white">{{ $chapter->comic?->title ?? 'Komik #' . $chapter->comic_id }}</div>
+                                <div class="text-[0.8rem] text-[var(--text-muted)] mt-[0.2rem]">
                                     Oleh: <strong>{{ $chapter->comic?->user?->name ?? 'Kreator' }}</strong>
                                 </div>
                             </td>
                             <td>
-                                <div style="font-weight: 600; color: var(--text-primary);">
+                                <div class="font-semibold text-[var(--text-primary)]">
                                     Ch. {{ $chapter->chapter_number }}: {{ $chapter->title }}
                                 </div>
-                                <div style="font-size: 0.8rem; margin-top: 0.25rem;">
+                                <div class="text-[0.8rem] mt-1">
                                     @if($chapter->is_premium)
-                                        <span class="badge badge-premium" style="font-size: 0.7rem;"><x-icon name="coins" /> {{ $chapter->coin_price }} Koin</span>
+                                        <span class="badge badge-premium text-[0.7rem]"><x-icon name="coins" /> {{ $chapter->coin_price }} Koin</span>
                                     @else
-                                        <span style="color: var(--text-muted); font-size: 0.75rem;">Gratis</span>
+                                        <span class="text-[var(--text-muted)] text-[0.75rem]">Gratis</span>
                                     @endif
                                 </div>
                             </td>
-                            <td style="color: var(--text-secondary);">
+                            <td class="text-[var(--text-secondary)]">
                                 <x-icon name="image" /> {{ $chapter->page_count }} Hal
                             </td>
                             <td>
                                 <x-chapter-status :chapter="$chapter" />
                             </td>
-                            <td style="font-size: 0.85rem; color: var(--text-muted);">
+                            <td class="text-[0.85rem] text-[var(--text-muted)]">
                                 {{ $chapter->updated_at?->diffForHumans() }}
                             </td>
                             <td>
@@ -87,14 +87,14 @@
             </table>
         </div>
 
-        <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-color);">
+        <div class="py-4 px-6 border-t border-t-[var(--border-color)]">
             {{ $chapters->links() }}
         </div>
     @else
-        <div style="padding: 3.5rem 1.5rem; text-align: center; color: var(--text-muted);">
-            <div style="font-size: 3rem; margin-bottom: 0.5rem;"><x-icon name="inbox" stroke-width="1.5" style="color: var(--text-muted)" /></div>
-            <p style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.25rem;">Tidak ada chapter dalam kategori ini.</p>
-            <p style="font-size: 0.875rem;">Semua chapter yang dikirimkan telah diproses atau belum ada pengajuan baru.</p>
+        <div class="py-14 px-6 text-center text-[var(--text-muted)]">
+            <div class="text-[3rem] mb-2"><x-icon name="inbox" stroke-width="1.5" class="text-[var(--text-muted)]" /></div>
+            <p class="text-[1.1rem] text-[var(--text-primary)] mb-1">Tidak ada chapter dalam kategori ini.</p>
+            <p class="text-[0.875rem]">Semua chapter yang dikirimkan telah diproses atau belum ada pengajuan baru.</p>
         </div>
     @endif
 </div>

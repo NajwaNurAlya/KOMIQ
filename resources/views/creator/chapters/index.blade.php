@@ -3,13 +3,13 @@
 @section('title', 'Kelola Chapter - ' . ($comic->title ?? 'Komik'))
 
 @section('content')
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+<div class="flex justify-between items-start mb-8 flex-wrap gap-4">
     <div>
-        <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-            <a href="{{ route('creator.comics.index') }}" style="color: var(--text-muted); text-decoration: none;">← Kembali ke Komik Saya</a>
+        <div class="text-[0.875rem] text-[var(--text-muted)] mb-1">
+            <a href="{{ route('creator.comics.index') }}" class="text-[var(--text-muted)] no-underline">← Kembali ke Komik Saya</a>
         </div>
-        <h1 style="font-size: 2rem;">{{ $comic->title ?? 'Komik #' . $comic->id }}</h1>
-        <p style="color: var(--text-secondary); margin-top: 0.25rem;">Kelola seluruh chapter, pantau status peninjauan admin, dan publikasikan karya Anda.</p>
+        <h1 class="text-[2rem]">{{ $comic->title ?? 'Komik #' . $comic->id }}</h1>
+        <p class="text-[var(--text-secondary)] mt-1">Kelola seluruh chapter, pantau status peninjauan admin, dan publikasikan karya Anda.</p>
     </div>
     <div>
         <a href="{{ route('creator.comics.chapters.create', $comic->id) }}" class="btn btn-primary">
@@ -18,36 +18,36 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-    <div class="card" style="margin-bottom: 0; padding: 1.25rem;">
-        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Total Chapter</div>
-        <div style="font-size: 2rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">{{ $counts['all'] }}</div>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mb-8">
+    <div class="card mb-0 p-5">
+        <div class="text-[0.8rem] text-[var(--text-muted)] uppercase">Total Chapter</div>
+        <div class="text-[2rem] font-bold text-white mt-1">{{ $counts['all'] }}</div>
     </div>
-    <div class="card" style="margin-bottom: 0; padding: 1.25rem; border-left: 4px solid #64748b;">
-        <div style="font-size: 0.8rem; color: var(--status-draft-text); text-transform: uppercase;">Draft</div>
-        <div style="font-size: 2rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">{{ $counts['draft'] }}</div>
+    <div class="card mb-0 p-5 border-l-4 border-l-slate-500">
+        <div class="text-[0.8rem] text-[var(--status-draft-text)] uppercase">Draft</div>
+        <div class="text-[2rem] font-bold text-white mt-1">{{ $counts['draft'] }}</div>
     </div>
-    <div class="card" style="margin-bottom: 0; padding: 1.25rem; border-left: 4px solid #f59e0b;">
-        <div style="font-size: 0.8rem; color: var(--status-pending-text); text-transform: uppercase;">Menunggu Review</div>
-        <div style="font-size: 2rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">{{ $counts['pending'] }}</div>
+    <div class="card mb-0 p-5 border-l-4 border-l-amber-500">
+        <div class="text-[0.8rem] text-[var(--status-pending-text)] uppercase">Menunggu Review</div>
+        <div class="text-[2rem] font-bold text-white mt-1">{{ $counts['pending'] }}</div>
     </div>
-    <div class="card" style="margin-bottom: 0; padding: 1.25rem; border-left: 4px solid #10b981;">
-        <div style="font-size: 0.8rem; color: var(--status-approved-text); text-transform: uppercase;">Disetujui (Publik)</div>
-        <div style="font-size: 2rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">{{ $counts['approved'] }}</div>
+    <div class="card mb-0 p-5 border-l-4 border-l-emerald-500">
+        <div class="text-[0.8rem] text-[var(--status-approved-text)] uppercase">Disetujui (Publik)</div>
+        <div class="text-[2rem] font-bold text-white mt-1">{{ $counts['approved'] }}</div>
     </div>
-    <div class="card" style="margin-bottom: 0; padding: 1.25rem; border-left: 4px solid #ef4444;">
-        <div style="font-size: 0.8rem; color: var(--status-rejected-text); text-transform: uppercase;">Ditolak</div>
-        <div style="font-size: 2rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">{{ $counts['rejected'] }}</div>
+    <div class="card mb-0 p-5 border-l-4 border-l-red-500">
+        <div class="text-[0.8rem] text-[var(--status-rejected-text)] uppercase">Ditolak</div>
+        <div class="text-[2rem] font-bold text-white mt-1">{{ $counts['rejected'] }}</div>
     </div>
 </div>
 
-<div class="card" style="padding: 0; overflow: hidden;">
-    <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-        <h3 style="font-size: 1.15rem; margin: 0;">Daftar Chapter Komik</h3>
+<div class="card p-0 overflow-hidden">
+    <div class="py-5 px-6 border-b border-b-[var(--border-color)] flex justify-between items-center">
+        <h3 class="text-[1.15rem] m-0">Daftar Chapter Komik</h3>
     </div>
 
     @if($chapters->count() > 0)
-        <div style="overflow-x: auto;">
+        <div class="overflow-x-auto">
             <table class="table">
                 <thead>
                     <tr>
@@ -56,42 +56,42 @@
                         <th>Halaman</th>
                         <th>Tipe & Harga</th>
                         <th>Status</th>
-                        <th style="text-align: right;">Aksi</th>
+                        <th class="!text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($chapters as $chapter)
                         <tr>
-                            <td style="font-weight: 700; color: #fff;">
+                            <td class="font-bold text-white">
                                 Ch. {{ $chapter->chapter_number }}
                             </td>
                             <td>
-                                <div style="font-weight: 600; color: var(--text-primary);">{{ $chapter->title }}</div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                <div class="font-semibold text-[var(--text-primary)]">{{ $chapter->title }}</div>
+                                <div class="text-[0.8rem] text-[var(--text-muted)] mt-[0.2rem]">
                                     Dibuat: {{ $chapter->created_at?->format('d M Y, H:i') }}
                                 </div>
 
                                 @if($chapter->isRejected() && $chapter->review_note)
-                                    <div style="margin-top: 0.75rem; padding: 0.6rem 0.9rem; background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; border-radius: 6px; font-size: 0.825rem; color: #fca5a5;">
+                                    <div class="mt-3 py-[0.6rem] px-[0.9rem] bg-[rgba(239,68,68,0.1)] border-l-[3px] border-l-red-500 rounded-md text-[0.825rem] text-red-300">
                                         <strong><x-icon name="triangle-alert" /> Catatan Penolakan Admin:</strong> {{ $chapter->review_note }}
                                     </div>
                                 @endif
                             </td>
-                            <td style="color: var(--text-secondary);">
+                            <td class="text-[var(--text-secondary)]">
                                 <x-icon name="file-text" /> {{ $chapter->page_count }} Hal
                             </td>
                             <td>
                                 @if($chapter->is_premium)
                                     <span class="badge badge-premium"><x-icon name="coins" /> {{ $chapter->coin_price }} Koin</span>
                                 @else
-                                    <span style="color: var(--text-muted); font-size: 0.85rem;">Gratis</span>
+                                    <span class="text-[var(--text-muted)] text-[0.85rem]">Gratis</span>
                                 @endif
                             </td>
                             <td>
                                 <x-chapter-status :chapter="$chapter" />
                             </td>
-                            <td style="text-align: right;">
-                                <div style="display: inline-flex; gap: 0.5rem; align-items: center; justify-content: flex-end;">
+                            <td class="text-right">
+                                <div class="inline-flex gap-2 items-center justify-end">
                                     @if($chapter->canBeSubmitted())
                                         <form action="{{ route('creator.comics.chapters.submit', [$comic->id, $chapter->id]) }}" method="POST" onsubmit="return confirm('Kirim chapter ini ke Admin untuk ditinjau?');">
                                             <button type="submit" class="btn btn-success btn-sm" title="Kirim untuk ditinjau Admin">
@@ -125,14 +125,14 @@
             </table>
         </div>
 
-        <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-color);">
+        <div class="py-4 px-6 border-t border-t-[var(--border-color)]">
             {{ $chapters->links() }}
         </div>
     @else
-        <div style="padding: 3rem 1.5rem; text-align: center; color: var(--text-muted);">
-            <div style="font-size: 3rem; margin-bottom: 0.5rem;"><x-icon name="book-open" stroke-width="1.5" style="color: var(--text-muted)" /></div>
-            <p style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Belum ada chapter pada komik ini.</p>
-            <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">Mulai dengan mengunggah chapter perdana untuk komik Anda.</p>
+        <div class="py-12 px-6 text-center text-[var(--text-muted)]">
+            <div class="text-[3rem] mb-2"><x-icon name="book-open" stroke-width="1.5" class="text-[var(--text-muted)]" /></div>
+            <p class="text-[1.1rem] text-[var(--text-primary)] mb-2">Belum ada chapter pada komik ini.</p>
+            <p class="text-[0.9rem] mb-6">Mulai dengan mengunggah chapter perdana untuk komik Anda.</p>
             <a href="{{ route('creator.comics.chapters.create', $comic->id) }}" class="btn btn-primary">
                 <x-icon name="plus" /> Unggah Chapter Perdana
             </a>

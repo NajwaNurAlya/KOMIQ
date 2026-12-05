@@ -3,13 +3,7 @@
 @section('title', 'Membaca ' . ($comic->title ?? 'Komik') . ' - Chapter ' . $chapter->chapter_number)
 @section('tanpa-footer', true)
 @section('inline-errors', true)
-
-@section('styles')
-<style>
-    body { padding-bottom: 3.5rem; }
-    .comic-page-img { width: 100%; height: auto; display: block; }
-</style>
-@endsection
+@section('body_class', 'pb-14')
 
 @section('content')
 @php
@@ -23,7 +17,7 @@
                 <x-icon name="eye" />
                 <div>
                     <strong>Mode Pratinjau Kreator / Admin:</strong> Chapter ini saat ini berstatus
-                    <x-chapter-status :chapter="$chapter" style="margin: 0 4px;" />
+                    <x-chapter-status :chapter="$chapter" class="mx-1 my-0" />
                     dan belum dapat diakses oleh publik luas.
                 </div>
             </div>
@@ -33,7 +27,7 @@
             @if(is_array($chapter->pages) && count($chapter->pages) > 0)
                 <div class="overflow-hidden border border-[var(--border-color)] bg-black">
                     @foreach($chapter->pages as $index => $pagePath)
-                        <img src="{{ asset('storage/' . $pagePath) }}" alt="Halaman {{ $index + 1 }}" class="comic-page-img" loading="lazy">
+                        <img src="{{ asset('storage/' . $pagePath) }}" alt="Halaman {{ $index + 1 }}" class="block h-auto w-full" loading="lazy">
                     @endforeach
                 </div>
             @else

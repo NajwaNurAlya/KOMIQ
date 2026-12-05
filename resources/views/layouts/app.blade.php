@@ -8,6 +8,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        brand: ['Outfit', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
     <style type="text/tailwindcss">
         :root {
             --bg-primary: #121318;
@@ -32,198 +44,66 @@
         }
 
         @layer base {
-            body {
-                font-family: 'Plus Jakarta Sans', sans-serif;
-                background-color: var(--bg-primary);
-                color: var(--text-primary);
-                line-height: 1.6;
-            }
-
-            h1, h2, h3, h4, h5, h6 {
-                font-family: 'Outfit', sans-serif;
-                font-weight: 700;
-                letter-spacing: -0.02em;
-            }
-
-            a {
-                color: var(--accent-text);
-                transition: color 0.2s;
-            }
-
-            ::selection {
-                background: var(--accent-primary);
-                color: #fff;
-            }
+            body { @apply bg-[var(--bg-primary)] text-[var(--text-primary)] leading-[1.6]; }
+            h1, h2, h3, h4, h5, h6 { @apply font-brand font-bold tracking-[-0.02em]; }
+            a { @apply text-[var(--accent-text)] transition-[color] duration-200; }
+            ::selection { @apply bg-[var(--accent-primary)] text-white; }
         }
 
         @layer components {
-            .font-brand { font-family: 'Outfit', sans-serif; }
+            .main-container { @apply max-w-[1200px] w-full mx-auto my-8 px-6 flex-1; }
+            .card { @apply bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 mb-6; }
 
-            .main-container {
-                max-width: 1200px;
-                width: 100%;
-                margin: 2rem auto;
-                padding: 0 1.5rem;
-                flex: 1;
-            }
+            .alert { @apply flex items-center gap-3 py-[0.9rem] px-[1.1rem] rounded-[10px] mb-6 text-[0.875rem]; }
+            .alert-success { @apply bg-emerald-500/10 border border-emerald-500/[0.35] text-emerald-400; }
+            .alert-warning { @apply bg-amber-500/10 border border-amber-500/[0.35] text-amber-400; }
+            .alert-error { @apply bg-red-500/10 border border-red-500/[0.35] text-red-400; }
 
-            .card {
-                background: var(--bg-card);
-                border: 1px solid var(--border-color);
-                border-radius: 16px;
-                padding: 1.5rem;
-                margin-bottom: 1.5rem;
-            }
+            .badge { @apply inline-flex items-center gap-[0.3rem] py-[0.2rem] px-[0.7rem] rounded-full text-[0.7rem] font-bold uppercase tracking-[0.05em] whitespace-nowrap; }
+            .badge-draft { @apply bg-[var(--status-draft-bg)] text-[var(--status-draft-text)] border border-zinc-400/30; }
+            .badge-pending { @apply bg-[var(--status-pending-bg)] text-[var(--status-pending-text)] border border-amber-500/40; }
+            .badge-approved { @apply bg-[var(--status-approved-bg)] text-[var(--status-approved-text)] border border-emerald-500/40; }
+            .badge-rejected { @apply bg-[var(--status-rejected-bg)] text-[var(--status-rejected-text)] border border-red-500/40; }
+            .badge-premium { @apply bg-amber-500/[0.15] text-amber-400 border border-amber-500/40; }
 
-            .alert {
-                padding: 0.9rem 1.1rem;
-                border-radius: 10px;
-                margin-bottom: 1.5rem;
-                font-size: 0.875rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-            }
-            .alert-success { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; }
-            .alert-warning { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; }
-            .alert-error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171; }
+            .btn { @apply inline-flex items-center justify-center gap-2 py-[0.6rem] px-[1.15rem] rounded-lg text-[0.875rem] font-semibold cursor-pointer transition-[background-color,color] duration-200; }
+            .btn-primary { @apply bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-hover)] hover:text-white; }
+            .btn-success { @apply bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white; }
+            .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 hover:text-white; }
+            .btn-secondary { @apply bg-zinc-800 text-[var(--text-primary)] border border-zinc-700 hover:bg-zinc-700 hover:text-white; }
+            .btn-sm { @apply py-[0.4rem] px-3 text-[0.8rem] rounded-md; }
 
-            .badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.3rem;
-                padding: 0.2rem 0.7rem;
-                border-radius: 9999px;
-                font-size: 0.7rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-                white-space: nowrap;
-            }
-            .badge-draft { background: var(--status-draft-bg); color: var(--status-draft-text); border: 1px solid rgba(161, 161, 170, 0.3); }
-            .badge-pending { background: var(--status-pending-bg); color: var(--status-pending-text); border: 1px solid rgba(245, 158, 11, 0.4); }
-            .badge-approved { background: var(--status-approved-bg); color: var(--status-approved-text); border: 1px solid rgba(16, 185, 129, 0.4); }
-            .badge-rejected { background: var(--status-rejected-bg); color: var(--status-rejected-text); border: 1px solid rgba(239, 68, 68, 0.4); }
-            .badge-premium { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-
-            .btn {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 0.5rem;
-                padding: 0.6rem 1.15rem;
-                border-radius: 8px;
-                font-size: 0.875rem;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background-color 0.2s, color 0.2s;
-            }
-            .btn-primary { background: var(--accent-primary); color: #fff; }
-            .btn-primary:hover { background: var(--accent-primary-hover); color: #fff; }
-            .btn-success { background: #059669; color: #fff; }
-            .btn-success:hover { background: #047857; color: #fff; }
-            .btn-danger { background: #dc2626; color: #fff; }
-            .btn-danger:hover { background: #b91c1c; color: #fff; }
-            .btn-secondary { background: #27272a; color: var(--text-primary); border: 1px solid #3f3f46; }
-            .btn-secondary:hover { background: #3f3f46; color: #fff; }
-            .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; border-radius: 6px; }
-
-            .form-group { margin-bottom: 1.25rem; }
-            .form-label {
-                display: block;
-                margin-bottom: 0.4rem;
-                font-size: 0.8rem;
-                font-weight: 600;
-                color: #d4d4d8;
-            }
+            .form-group { @apply mb-5; }
+            .form-label { @apply block mb-[0.4rem] text-[0.8rem] font-semibold text-zinc-300; }
             .form-control {
-                width: 100%;
-                padding: 0.65rem 0.9rem;
-                background-color: var(--bg-primary);
-                border: 1px solid #3f3f46;
-                border-radius: 8px;
-                color: var(--text-primary);
-                font-size: 0.875rem;
-                transition: border-color 0.2s, box-shadow 0.2s;
+                @apply w-full py-[0.65rem] px-[0.9rem] bg-[var(--bg-primary)] border border-zinc-700 rounded-lg text-[var(--text-primary)] text-[0.875rem]
+                    transition-[border-color,box-shadow] duration-200 placeholder:text-[var(--text-muted)]
+                    focus:outline-none focus:border-[var(--accent-primary)] focus:shadow-[0_0_0_1px_var(--accent-primary)];
             }
-            .form-control::placeholder { color: var(--text-muted); }
-            .form-control:focus {
-                outline: none;
-                border-color: var(--accent-primary);
-                box-shadow: 0 0 0 1px var(--accent-primary);
-            }
-            .form-control.is-invalid { border-color: #ef4444; }
+            .form-control.is-invalid { @apply border-red-500; }
             select.form-control {
-                appearance: none;
-                cursor: pointer;
-                padding-right: 2.75rem;
+                @apply appearance-none cursor-pointer pr-11 bg-no-repeat bg-[length:1rem] bg-[position:right_1rem_center];
+                /* ikon panah bawah; data URI tidak praktis ditulis sebagai kelas */
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-                background-repeat: no-repeat;
-                background-position: right 1rem center;
-                background-size: 1rem;
             }
-            .form-error { margin-top: 0.3rem; font-size: 0.75rem; color: #f87171; }
+            .form-error { @apply mt-[0.3rem] text-[0.75rem] text-red-400; }
 
-            .table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-            .table th {
-                padding: 0.9rem 1.25rem;
-                background: var(--bg-secondary);
-                color: var(--text-muted);
-                font-weight: 600;
-                text-align: left;
-                border-bottom: 1px solid var(--border-color);
-            }
-            .table td { padding: 1.25rem; border-bottom: 1px solid var(--border-color); }
+            .table { @apply w-full border-collapse text-left text-[0.9rem]; }
+            .table th { @apply py-[0.9rem] px-5 bg-[var(--bg-secondary)] text-[var(--text-muted)] font-semibold text-left border-b border-[var(--border-color)]; }
+            .table td { @apply p-5 border-b border-[var(--border-color)]; }
 
-            .admin-page-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                margin-bottom: 2rem;
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-            .admin-back-link {
-                display: inline-flex;
-                margin-bottom: 0.75rem;
-                color: var(--text-muted);
-                font-size: 0.875rem;
-            }
-            .admin-stat-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 1rem;
-                margin-bottom: 2rem;
-            }
-            .admin-stat-card {
-                margin-bottom: 0;
-                padding: 1.25rem;
-            }
-            .admin-stat-label {
-                font-size: 0.8rem;
-                color: var(--text-muted);
-                text-transform: uppercase;
-            }
-            .admin-stat-value {
-                margin-top: 0.25rem;
-                color: #fff;
-                font-size: 2rem;
-                font-weight: 700;
-            }
-            .admin-table-card { padding: 0; overflow: hidden; }
-            .admin-table-title {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 1rem;
-                padding: 1.25rem 1.5rem;
-                border-bottom: 1px solid var(--border-color);
-            }
+            .admin-page-header { @apply flex flex-wrap justify-between items-start gap-4 mb-8; }
+            .admin-back-link { @apply inline-flex mb-3 text-[var(--text-muted)] text-[0.875rem]; }
+            .admin-stat-grid { @apply grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 mb-8; }
+            .admin-stat-card { @apply mb-0 p-5; }
+            .admin-stat-label { @apply text-[0.8rem] text-[var(--text-muted)] uppercase; }
+            .admin-stat-value { @apply mt-1 text-white text-[2rem] font-bold; }
+            .admin-table-card { @apply p-0 overflow-hidden; }
+            .admin-table-title { @apply flex justify-between items-center gap-4 py-5 px-6 border-b border-[var(--border-color)]; }
         }
     </style>
-    @yield('styles')
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col @yield('body_class')">
     <header class="bg-[var(--bg-secondary)] border-b border-[var(--border-color)] sticky top-0 z-50">
         <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center gap-8">

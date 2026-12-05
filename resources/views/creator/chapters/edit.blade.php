@@ -3,26 +3,26 @@
 @section('title', 'Edit Chapter ' . $chapter->chapter_number . ' - ' . ($comic->title ?? 'Komik'))
 
 @section('content')
-<div style="max-width: 800px; margin: 0 auto;">
-    <div style="margin-bottom: 1.5rem;">
-        <a href="{{ route('creator.comics.chapters.index', $comic->id) }}" style="color: var(--text-muted); font-size: 0.875rem;">
+<div class="max-w-[800px] mx-auto my-0">
+    <div class="mb-6">
+        <a href="{{ route('creator.comics.chapters.index', $comic->id) }}" class="text-[var(--text-muted)] text-[0.875rem]">
             ← Kembali ke Daftar Chapter
         </a>
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
-            <h1 style="font-size: 1.75rem;">Edit Chapter {{ $chapter->chapter_number }}</h1>
+        <div class="flex items-center gap-3 mt-2">
+            <h1 class="text-[1.75rem]">Edit Chapter {{ $chapter->chapter_number }}</h1>
             <x-chapter-status :chapter="$chapter" />
         </div>
     </div>
 
     @if($chapter->isRejected() && $chapter->review_note)
-        <div class="alert alert-error" style="margin-bottom: 1.5rem; display: block;">
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-weight: 700; color: #f87171;">
+        <div class="alert alert-error mb-6 block">
+            <div class="flex items-center gap-2 mb-2 font-bold text-red-400">
                 <span><x-icon name="triangle-alert" /> Catatan Evaluasi dari Admin:</span>
             </div>
-            <div style="background: rgba(0, 0, 0, 0.25); padding: 0.85rem; border-radius: 8px; color: #fecaca; font-size: 0.95rem; line-height: 1.5;">
+            <div class="bg-[rgba(0,0,0,0.25)] p-[0.85rem] rounded-lg text-red-200 text-[0.95rem] leading-[1.5]">
                 "{{ $chapter->review_note }}"
             </div>
-            <div style="margin-top: 0.6rem; font-size: 0.85rem; color: #f87171;">
+            <div class="mt-[0.6rem] text-[0.85rem] text-red-400">
                 Silakan lakukan revisi pada form di bawah, lalu simpan perubahan dan ajukan kembali chapter ini untuk ditinjau.
             </div>
         </div>
@@ -32,7 +32,7 @@
         <form action="{{ route('creator.comics.chapters.update', [$comic->id, $chapter->id]) }}" method="POST" enctype="multipart/form-data">
             @method('PUT')
 
-            <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1rem;">
+            <div class="grid grid-cols-[140px_1fr] gap-4">
                 <div class="form-group">
                     <label for="chapter_number" class="form-label">Nomor Chapter *</label>
                     <input type="number" id="chapter_number" name="chapter_number" class="form-control" 
@@ -46,7 +46,7 @@
             </div>
 
             @if(is_array($chapter->pages) && count($chapter->pages) > 0)
-                <div class="form-group" style="margin-top: 1rem;">
+                <div class="form-group mt-4">
                     <span class="form-label">Halaman Saat Ini ({{ count($chapter->pages) }})</span>
                     <p class="mb-3 text-xs text-zinc-500">Klik gambar untuk menghapus, klik lagi untuk membatalkan.</p>
                     <div class="grid grid-cols-4 gap-2 sm:grid-cols-6">
@@ -62,38 +62,37 @@
                 </div>
             @endif
 
-            <div class="form-group" style="margin-top: 1.5rem;">
+            <div class="form-group mt-6">
                 <span class="form-label">Tambah Halaman Baru (opsional)</span>
                 <x-upload-halaman awalan="Baru" />
                 <p class="mt-2 text-xs text-zinc-500">Halaman baru ditambahkan di bagian akhir chapter.</p>
             </div>
 
-            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0;">
-                <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div class="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl p-5 my-6 mx-0">
+                <div class="flex items-center justify-between">
                     <div>
-                        <div style="font-weight: 700; color: #fff;">Jadikan Chapter Premium</div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                        <div class="font-bold text-white">Jadikan Chapter Premium</div>
+                        <div class="text-[0.85rem] text-[var(--text-muted)]">
                             Pembaca harus membayar koin untuk membuka chapter ini.
                         </div>
                     </div>
                     <div>
                         <input type="checkbox" id="is_premium" name="is_premium" value="1" 
-                               style="width: 20px; height: 20px; accent-color: var(--accent-primary); cursor: pointer;"
+                               class="w-5 h-5 accent-[var(--accent-primary)] cursor-pointer"
                                {{ old('is_premium', $chapter->is_premium) ? 'checked' : '' }} onchange="toggleCoinPrice()">
                     </div>
                 </div>
 
-                <div id="coin_price_wrapper" style="margin-top: 1rem; {{ old('is_premium', $chapter->is_premium) ? '' : 'display: none;' }}">
+                <div id="coin_price_wrapper" class="mt-4 {{ old('is_premium', $chapter->is_premium) ? '' : 'hidden' }}">
                     <label for="coin_price" class="form-label">Harga Koin *</label>
-                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <input type="number" id="coin_price" name="coin_price" class="form-control" 
-                               style="max-width: 200px;" value="{{ old('coin_price', $chapter->coin_price ?: 10) }}" min="1">
-                        <span style="color: var(--text-secondary); font-size: 0.9rem;"><x-icon name="coins" /> Koin</span>
+                    <div class="flex items-center gap-3">
+                        <input type="number" id="coin_price" name="coin_price" class="form-control max-w-[200px]" value="{{ old('coin_price', $chapter->coin_price ?: 10) }}" min="1">
+                        <span class="text-[var(--text-secondary)] text-[0.9rem]"><x-icon name="coins" /> Koin</span>
                     </div>
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+            <div class="flex justify-end gap-4 mt-8">
                 <a href="{{ route('creator.comics.chapters.index', $comic->id) }}" class="btn btn-secondary">
                     Batal
                 </a>
@@ -111,11 +110,7 @@
     function toggleCoinPrice() {
         const checkbox = document.getElementById('is_premium');
         const wrapper = document.getElementById('coin_price_wrapper');
-        if (checkbox.checked) {
-            wrapper.style.display = 'block';
-        } else {
-            wrapper.style.display = 'none';
-        }
+        wrapper.classList.toggle('hidden', !checkbox.checked);
     }
 </script>
 @endsection
