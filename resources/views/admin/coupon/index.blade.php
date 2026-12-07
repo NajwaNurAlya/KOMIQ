@@ -22,8 +22,8 @@
     </div>
     <div class="overflow-x-auto">
         <table class="table">
-            <colgroup><col><col><col><col class="w-[180px]"></colgroup>
-            <thead><tr><th>Coupon</th><th>Deskripsi</th><th>Masa Aktif</th><th>Diskon</th><th class="w-[180px]">Aksi</th></tr></thead>
+            <colgroup><col><col><col><col><col><col class="w-[180px]"></colgroup>
+            <thead><tr><th>Coupon</th><th>Deskripsi</th><th>Masa Aktif</th><th>Diskon</th><th>Terpakai / Batas</th><th class="w-[180px]">Aksi</th></tr></thead>
             <tbody>
                 @forelse($coupons as $coupon)
                     <tr>
@@ -31,10 +31,11 @@
                         <td class="text-[var(--text-muted)]">{{ $coupon->description }}</td>
                         <td class="text-[var(--text-secondary)]">{{ $coupon->expires_at && $coupon->isValid() ? $coupon->expires_at->format('d M Y') : 'Tidak Berlaku' }}</td>
                         <td class="text-[var(--text-secondary)]">{{ $coupon->discount }}</td>
+                        <td class="whitespace-nowrap text-[var(--text-secondary)]"><div class="flex items-center gap-2">{{ $coupon->pemakaian_count }} / <input type="number" name="max_uses" form="coupon-{{ $coupon->id }}" value="{{ $coupon->max_uses }}" min="1" placeholder="∞" class="form-control w-[90px]"></div></td>
                         <td class="w-[180px]"><div class="flex gap-2 items-center max-[640px]:flex-wrap"><button class="btn btn-secondary btn-sm" form="coupon-{{ $coupon->id }}">Simpan</button><button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('delete-coupon-{{ $coupon->id }}').showModal()">Hapus</button></div></td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="!p-12 text-center text-[var(--text-muted)]">Belum ada coupon.</td></tr>
+                    <tr><td colspan="6" class="!p-12 text-center text-[var(--text-muted)]">Belum ada coupon.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -48,6 +49,7 @@
         <div class="form-group"><label class="form-label">Kode coupon</label><input type="text" name="code" class="form-control" value="{{ old('code') }}" maxlength="50" required></div>
         <div class="form-group"><label class="form-label">Deskripsi</label><input type="text" name="description" class="form-control" value="{{ old('description') }}" maxlength="255"></div>
         <div class="form-group"><label class="form-label">Diskon</label><input type="text" name="discount" class="form-control" value="{{ old('discount') }}" maxlength="100"></div>
+        <div class="form-group"><label class="form-label">Batas Pemakaian</label><input type="number" name="max_uses" class="form-control" value="{{ old('max_uses') }}" min="1" placeholder="Kosongkan jika tanpa batas"></div>
         <div class="form-group"><label class="form-label">Masa Berlaku</label><input type="date" name="expires_at" class="form-control" value="{{ old('expires_at') }}"></div>
         <div class="flex justify-end gap-3"><button type="button" class="btn btn-secondary" onclick="document.getElementById('create-coupon').close()">Batal</button><button class="btn btn-primary">Tambah coupon</button></div>
     </form>

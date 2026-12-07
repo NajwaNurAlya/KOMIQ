@@ -25,7 +25,9 @@ class CoinController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $coupon = Coupon::fetchCouponValid();
+        $coupon = Coupon::fetchCouponValid()
+            ->reject(fn ($c) => $c->kuotaHabis() || $c->sudahDipakaiOleh($user))
+            ->values();
         return view('coins.index', [
             'saldo' => $user->coin_balance,
             'riwayat' => $user->coinTransactions()->where('type', 'topup')->latest()->take(5)->get(),
@@ -44,9 +46,16 @@ class CoinController extends Controller
 
         $paket = self::PAKET[$validated['paket']];
         $nama = $paket['koin'] . ' Koin' . ($paket['bonus'] ? ' + ' . $paket['bonus'] . ' Bonus' : '');
+        $coupon = null;
         if($request->filled('coupon_code')) {
             $coupon = Coupon::where('code', $request->input('coupon_code'))->first();
             if ($coupon && $coupon->isValid()) {
+                if ($coupon->sudahDipakaiOleh($request->user())) {
+                    return back()->with('error', 'Kupon ini sudah pernah kamu pakai.');
+                }
+                if ($coupon->kuotaHabis()) {
+                    return back()->with('error', 'Kuota kupon ini sudah habis.');
+                }
                 $discountAmount = $coupon->discount;
                 $paket['harga'] = (int) round($paket['harga'] * (1 - $discountAmount / 100));
                 if ($paket['harga'] < 0) {
@@ -66,6 +75,7 @@ class CoinController extends Controller
             'order_id' => 'TOPUP-' . Str::ulid(),
             'status' => CoinTransaction::STATUS_PENDING,
             'price' => $paket['harga'],
+            'coupon_id' => $coupon?->id,
         ]);
 
         $response = Http::withBasicAuth(config('services.midtrans.server_key'), '')

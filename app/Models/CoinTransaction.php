@@ -20,6 +20,7 @@ class CoinTransaction extends Model
         'order_id',
         'status',
         'price',
+        'coupon_id',
     ];
 
     protected function casts(): array

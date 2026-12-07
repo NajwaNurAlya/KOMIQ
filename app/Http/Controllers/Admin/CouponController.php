@@ -9,7 +9,7 @@ class CouponController extends Controller
 {
     public function index()
     {
-        $coupons = Coupon::all();
+        $coupons = Coupon::withCount('pemakaian')->get();
         return view('admin.coupon.index', compact('coupons'));
     }
 
@@ -19,6 +19,7 @@ class CouponController extends Controller
             'code' => 'required|string|max:50|unique:coupon,code',
             'description' => 'nullable|string|max:255',
             'discount' => 'required|numeric|min:0|max:100',
+            'max_uses' => 'nullable|integer|min:1',
             'expires_at' => 'nullable|date',
         ]);
 
@@ -34,6 +35,7 @@ class CouponController extends Controller
             'code' => 'required|string|max:50|unique:coupon,code,' . $coupon->id,
             'description' => 'nullable|string|max:255',
             'discount' => 'nullable|numeric|min:0|max:100',
+            'max_uses' => 'nullable|integer|min:1',
             'expires_at' => 'nullable|date',
         ]);
 
