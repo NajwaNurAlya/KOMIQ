@@ -86,7 +86,15 @@ class CoinController extends Controller
             return back()->with('error', 'Gagal menghubungi Midtrans. Coba lagi beberapa saat.');
         }
 
-        return redirect()->away($response->json('redirect_url'));
+        if (! config('services.midtrans.client_key')) {
+            return redirect()->away($response->json('redirect_url'));
+        }
+
+        return redirect()->route('coins.index')->with('snap', [
+            'token' => $response->json('token'),
+            'order_id' => $trx->order_id,
+            'redirect_url' => $response->json('redirect_url'),
+        ]);
     }
 
     public function notification(Request $request): Response

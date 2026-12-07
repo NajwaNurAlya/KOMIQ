@@ -158,7 +158,6 @@
                                               class="absolute right-0 top-6 z-10 w-56 space-y-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] p-3 shadow-lg">
                                             @csrf
                                             <label for="alasan-{{ $comment->id }}" class="block font-semibold text-zinc-100">Laporkan komentar</label>
-                                            {{-- daftar ini harus sama dengan aturan 'reason' di CommentController@report --}}
                                             <select id="alasan-{{ $comment->id }}" name="reason" class="w-full rounded border border-[var(--border-color)] bg-zinc-900 px-2 py-1.5 text-sm text-zinc-100">
                                                 <option value="">Pilih alasan (opsional)</option>
                                                 @foreach(['Bahasa kasar', 'Spam', 'Pelecehan', 'Konten tidak pantas', 'Lainnya'] as $alasan)

@@ -30,7 +30,9 @@
             @endforeach
         </div>
         @error('paket') <p class="form-error">{{ $message }}</p> @enderror  
-        <input type="input" class="form-input px-2 py-2 rounded-xl mt-4 bg-black/80 ring-1 ring-white/30" name="coupon_code" value="{{ old('coupon_code') }}" placeholder="Masukkan Kode Kupon">
+        <p class="text-sm text-zinc- pt-4">Kode Kupon (opsional)</p>
+        <input type="input" class="form-input px-4 py-2 rounded-lg mt-4 w-full bg-black/80 ring-1 ring-white/30" name="coupon_code" value="{{ old('coupon_code') }}"  placeholder="Masukkan Kode Kupon">
+        <p class="text-xs text-zinc-500"></p>
         <button type="submit" class="btn btn-primary mt-4 w-full">Lanjut ke Pembayaran</button>
     </form>
     
@@ -74,7 +76,28 @@
 @endsection
 
 @section('scripts')
-@if($coupon->isNotEmpty())
+@if(session('snap'))
+<script>
+    {
+        const snap = @json(session('snap'));
+        const selesai = @json(route('coins.finish')) + '?order_id=' + encodeURIComponent(snap.order_id);
+        const kembali = () => { location.href = selesai; };
+
+        const s = document.createElement('script');
+        s.src = @json(config('services.midtrans.snap_js'));
+        s.dataset.clientKey = @json(config('services.midtrans.client_key'));
+        s.onload = () => window.snap.pay(snap.token, {
+            onSuccess: kembali,
+            onPending: kembali,
+            onError: kembali,
+            onClose: kembali,
+        });
+        s.onerror = () => { location.href = snap.redirect_url; };
+        document.head.appendChild(s);
+    }
+</script>
+@endif
+@if($coupon->isNotEmpty() && ! session('snap'))
 <script>
     {
         const modal = document.getElementById('modal-promosi');
