@@ -18,8 +18,7 @@
             Saldo <span class="flex items-center gap-1 text-lg font-bold text-amber-300"><x-icon name="coins" /> {{ number_format($saldo, 0, ',', '.') }}</span>
         </p>
     </div>
-
-    <form action="{{ route('coins.store') }}" method="POST">
+        <form action="{{ route('coins.store') }}" method="POST">
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
             @foreach(\App\Http\Controllers\CoinController::PAKET as $kode => $paket)
                 <label class="cursor-pointer rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 text-center hover:border-zinc-500 has-[:checked]:border-red-500 has-[:checked]:bg-red-500/10">
@@ -30,11 +29,11 @@
                 </label>
             @endforeach
         </div>
-        @error('paket') <p class="form-error">{{ $message }}</p> @enderror
-
+        @error('paket') <p class="form-error">{{ $message }}</p> @enderror  
+        <input type="input" class="form-input px-2 py-2 rounded-xl mt-4 bg-black/80 ring-1 ring-white/30" name="coupon_code" value="{{ old('coupon_code') }}" placeholder="Masukkan Kode Kupon">
         <button type="submit" class="btn btn-primary mt-4 w-full">Lanjut ke Pembayaran</button>
     </form>
-
+    
     <h2 class="mb-3 mt-10 text-lg">Riwayat Transaksi</h2>
     <div class="divide-y divide-[var(--border-color)] rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]">
         @forelse($riwayat as $trx)
@@ -54,5 +53,40 @@
             <p class="px-4 py-8 text-center text-sm text-zinc-500">Belum ada transaksi.</p>
         @endforelse
     </div>
+
+
 </div>
+
+<dialog id="modal-promosi" class="w-[min(92vw,480px)] border border-[var(--border-color)] rounded-2xl p-0 bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[0_24px_70px_rgba(0,0,0,.6)] backdrop:bg-black/70">
+    <div class="py-5 px-6 border-b border-b-[var(--border-color)]"><h2 class="text-[1.2rem] m-0">Promo Ceria!</h2></div>
+    <div class="p-6 space-y-4">
+        <p>Halo! kami sudah menyiapkan beberapa kupon untuk kamu loh!</p>
+        <p>Gunakan kode kupon berikut untuk mendapatkan bonus koin tambahan saat melakukan top up:</p>
+        <ul class="list-inside list-disc text-[var(--text-secondary)] pb-4">
+            @foreach($coupon as $c)
+                <li><strong>{{ $c->code }}</strong> - {{ $c->description }} - <strong>{{ number_format($c->discount, 2) }}%</strong></li>
+            @endforeach
+        </ul>
+        <div class="flex justify-end gap-3"><button type="button" class="btn btn-primary" onclick="document.getElementById('modal-promosi').close()">Tutup</button></div>
+    </div>
+</dialog>
+
+@endsection
+
+@section('scripts')
+@if($coupon->isNotEmpty())
+<script>
+    {
+        const modal = document.getElementById('modal-promosi');
+        const kunci = 'komiq-promo-dilihat';
+        const versi = @json($coupon->pluck('id')->sort()->join(','));
+        let sudahDilihat = null;
+        try { sudahDilihat = localStorage.getItem(kunci); } catch (e) {}
+        if (sudahDilihat !== versi) modal.showModal();
+        modal.addEventListener('close', () => {
+            try { localStorage.setItem(kunci, versi); } catch (e) {}
+        });
+    }
+</script>
+@endif
 @endsection

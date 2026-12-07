@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use App\Models\Coupon;
 
 class CoinController extends Controller
 {
@@ -24,10 +25,11 @@ class CoinController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-
+        $coupon = Coupon::fetchCouponValid();
         return view('coins.index', [
             'saldo' => $user->coin_balance,
             'riwayat' => $user->coinTransactions()->where('type', 'topup')->latest()->take(5)->get(),
+            'coupon' => $coupon,
         ]);
     }
 
@@ -42,6 +44,20 @@ class CoinController extends Controller
 
         $paket = self::PAKET[$validated['paket']];
         $nama = $paket['koin'] . ' Koin' . ($paket['bonus'] ? ' + ' . $paket['bonus'] . ' Bonus' : '');
+        if($request->filled('coupon_code')) {
+            $coupon = Coupon::where('code', $request->input('coupon_code'))->first();
+            if ($coupon && $coupon->isValid()) {
+                $discountAmount = $coupon->discount;
+                $paket['harga'] = (int) round($paket['harga'] * (1 - $discountAmount / 100));
+                if ($paket['harga'] < 0) {
+                    $paket['harga'] = 0; 
+                }
+                $nama .= ' (Kupon: ' . $coupon->code . ')';
+            } else {
+                return back()->with('error', 'Kode kupon tidak valid atau sudah kedaluwarsa.');
+            }
+
+        }
 
         $trx = $request->user()->coinTransactions()->create([
             'type' => 'topup',

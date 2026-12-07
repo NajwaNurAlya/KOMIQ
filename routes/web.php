@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ChapterReviewController;
 use App\Http\Controllers\Admin\CommentModerationController;
 use App\Http\Controllers\Admin\ComicModerationController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\GenreController as AdminGenreController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\WithdrawalController as AdminWithdrawalController;
@@ -130,6 +131,7 @@ Route::prefix('comics/{comic}')->group(function () {
         Route::post('/{chapter}/reject', [ChapterReviewController::class, 'reject'])
             ->name('reject');
         });
+
         Route::prefix('comics')->name('comics.')->group(function () {
             Route::get('/', [ComicModerationController::class, 'index'])->name('index');
             Route::get('/{comic}', [ComicModerationController::class, 'show'])->name('show');
@@ -141,6 +143,12 @@ Route::prefix('comics/{comic}')->group(function () {
             Route::patch('/{comment}/review', [CommentModerationController::class, 'markReviewed'])->name('review');
             Route::patch('/{comment}/hide', [CommentModerationController::class, 'hide'])->name('hide');
             Route::patch('/{comment}/unhide', [CommentModerationController::class, 'unhide'])->name('unhide');
+        });
+        Route::prefix('coupon')->name('coupon.')->group(function () {
+            Route::get('/', [CouponController::class, 'index'])->name('index');
+            Route::post('/', [CouponController::class, 'store'])->name('store');
+            Route::put('/{coupon}', [CouponController::class, 'update'])->name('update');
+            Route::delete('/{coupon}', [CouponController::class, 'destroy'])->name('destroy');
         });
         Route::prefix('users')->name('users.')->group(function () {
             Route::get('/', [AdminUserController::class, 'index'])->name('index');
