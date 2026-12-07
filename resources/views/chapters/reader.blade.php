@@ -152,11 +152,22 @@
                             <span class="text-zinc-500">{{ $comment->created_at->diffForHumans() }}</span>
                             @auth
                                 @if(auth()->id() !== $comment->user_id && ! auth()->user()->isAdmin())
-                                    <form action="{{ route('comments.report', $comment->id) }}" method="POST" class="ml-auto"
-                                          onsubmit="return confirm('Laporkan komentar ini untuk ditinjau Admin?')">
-                                        @csrf
-                                        <button type="submit" class="text-zinc-500 hover:text-amber-300" aria-label="Laporkan komentar" title="Laporkan komentar"><x-icon name="triangle-alert" /></button>
-                                    </form>
+                                    <details class="relative ml-auto">
+                                        <summary class="cursor-pointer list-none text-zinc-500 hover:text-amber-300 [&::-webkit-details-marker]:hidden" aria-label="Laporkan komentar" title="Laporkan komentar"><x-icon name="triangle-alert" /></summary>
+                                        <form action="{{ route('comments.report', $comment->id) }}" method="POST"
+                                              class="absolute right-0 top-6 z-10 w-56 space-y-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] p-3 shadow-lg">
+                                            @csrf
+                                            <label for="alasan-{{ $comment->id }}" class="block font-semibold text-zinc-100">Laporkan komentar</label>
+                                            {{-- daftar ini harus sama dengan aturan 'reason' di CommentController@report --}}
+                                            <select id="alasan-{{ $comment->id }}" name="reason" class="w-full rounded border border-[var(--border-color)] bg-zinc-900 px-2 py-1.5 text-sm text-zinc-100">
+                                                <option value="">Pilih alasan (opsional)</option>
+                                                @foreach(['Bahasa kasar', 'Spam', 'Pelecehan', 'Konten tidak pantas', 'Lainnya'] as $alasan)
+                                                    <option value="{{ $alasan }}">{{ $alasan }}</option>
+                                                @endforeach
+                                            </select>
+                                            <button type="submit" class="btn btn-sm w-full bg-amber-500 text-zinc-900 hover:bg-amber-400">Kirim laporan</button>
+                                        </form>
+                                    </details>
                                 @endif
                                 @if(auth()->id() === $comment->user_id || auth()->user()->isAdmin())
                                     <form action="{{ route('comments.destroy', $comment->id) }}" method="POST" class="{{ auth()->id() === $comment->user_id ? 'ml-auto' : '' }}"
